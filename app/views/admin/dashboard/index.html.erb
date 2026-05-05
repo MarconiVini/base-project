@@ -1,0 +1,42 @@
+<% content_for :title, "Dashboard" %>
+
+<div class="mb-8">
+  <h1 class="text-2xl font-bold text-slate-800">Dashboard</h1>
+  <p class="text-sm text-slate-500 mt-1">Bem-vindo ao painel administrativo</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
+        <i class="bi bi-people text-2xl text-blue-600"></i>
+      </div>
+      <div>
+        <p class="text-sm text-slate-500">Total de Clientes</p>
+        <p class="text-2xl font-bold text-slate-800"><%= User.count %></p>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
+        <i class="bi bi-person-check text-2xl text-emerald-600"></i>
+      </div>
+      <div>
+        <p class="text-sm text-slate-500">Administradores</p>
+        <p class="text-2xl font-bold text-slate-800"><%= User.joins(:profile).where(profiles: { role: :admin }).count %></p>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center">
+        <i class="bi bi-calendar-plus text-2xl text-violet-600"></i>
+      </div>
+      <div>
+        <p class="text-sm text-slate-500">Novos este Mes</p>
+        <p class="text-2xl font-bold text-slate-800"><%= User.where(created_at: 30.days.ago..).count %></p>
+      </div>
+    </div>
+  </div>
+</div>

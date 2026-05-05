@@ -1,0 +1,43 @@
+clock_success:
+  job_config: clock_job
+  parameters: {}
+  status: success
+  response:
+    job: ClockJob
+    success: true
+    message: "Executado em 28 de abril de 2026, 12:00"
+    data: { "timestamp": "2026-04-28T12:00:00-03:00" }
+  executed_at: <%= 2.days.ago %>
+  completed_at: <%= 2.days.ago %>
+
+clock_pending:
+  job_config: clock_job
+  parameters: {}
+  status: pending
+  response:
+  executed_at:
+  completed_at:
+
+limited_failed:
+  job_config: limited_job
+  parameters: { "test": true }
+  status: failed
+  response:
+    job: LimitedJob
+    success: false
+    message: "Erro de teste"
+    data: {}
+  executed_at: <%= 1.day.ago %>
+  completed_at: <%= 1.day.ago %>
+
+limited_success:
+  job_config: limited_job
+  parameters: {}
+  status: success
+  response:
+    job: LimitedJob
+    success: true
+    message: "OK"
+    data: {}
+  executed_at: <%= 3.days.ago %>
+  completed_at: <%= 3.days.ago %>

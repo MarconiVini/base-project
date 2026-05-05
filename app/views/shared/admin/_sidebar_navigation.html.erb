@@ -1,0 +1,33 @@
+<nav class="flex-1 overflow-y-auto sidebar-scrollbar p-4">
+  <div class="space-y-1">
+    <%= link_to admin_root_path,
+      class: "menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-blue-700 transition-all duration-200 cursor-pointer group" do %>
+      <i class="bi bi-grid w-5 h-5 text-slate-500 group-hover:text-blue-600 transition-colors"></i>
+      <span class="font-medium group-hover:text-blue-700 transition-colors">Dashboard</span>
+    <% end %>
+
+    <%= link_to admin_users_path,
+      class: "menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-blue-700 transition-all duration-200 cursor-pointer group" do %>
+      <i class="bi bi-people w-5 h-5 text-slate-500 group-hover:text-blue-600 transition-colors"></i>
+      <span class="font-medium group-hover:text-blue-700 transition-colors">Clientes</span>
+    <% end %>
+
+    <%= link_to admin_background_jobs_path,
+      class: "menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-blue-700 transition-all duration-200 cursor-pointer group" do %>
+      <i class="bi bi-lightning-charge w-5 h-5 text-slate-500 group-hover:text-blue-600 transition-colors"></i>
+      <span class="font-medium group-hover:text-blue-700 transition-colors">Background Jobs</span>
+    <% end %>
+
+    <%= link_to admin_job_configs_path,
+      class: "menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-blue-700 transition-all duration-200 cursor-pointer group" do %>
+      <i class="bi bi-gear w-5 h-5 text-slate-500 group-hover:text-blue-600 transition-colors"></i>
+      <span class="font-medium group-hover:text-blue-700 transition-colors">Configuracoes de Jobs</span>
+    <% end %>
+
+    <%= link_to admin_feature_flags_path,
+      class: "menu-item flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-blue-700 transition-all duration-200 cursor-pointer group" do %>
+      <i class="bi bi-toggle-on w-5 h-5 text-slate-500 group-hover:text-blue-600 transition-colors"></i>
+      <span class="font-medium group-hover:text-blue-700 transition-colors">Feature Flags</span>
+    <% end %>
+  </div>
+</nav>

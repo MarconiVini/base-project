@@ -1,0 +1,37 @@
+@theme {
+  --color-brand-50: #F2F7FF;
+  --color-brand-100: #E0EAFF;
+  --color-brand-200: #C7D7FE;
+  --color-brand-300: #A4BCFD;
+  --color-brand-400: #829BFE;
+  --color-brand-500: #465FFF;
+  --color-brand-600: #3246EA;
+  --color-brand-700: #1D2DA6;
+  --color-brand-800: #162686;
+  --color-brand-900: #111F66;
+
+  /* Dark Menu Theme Colors (Orange #ff6b00) */
+  --color-orange-50: #fff3eb;
+  --color-orange-100: #ffe4cc;
+  --color-orange-200: #ffc999;
+  --color-orange-300: #ffae66;
+  --color-orange-400: #ff8c33;
+  --color-orange-500: #ff6b00;
+  --color-orange-600: #e65a00;
+  --color-orange-700: #cc4d00;
+  --color-orange-800: #a33e00;
+  --color-orange-900: #7a2e00;
+
+  /* Dark Menu Background Colors */
+  --color-dark-50: #2a2a2a;
+  --color-dark-100: #252525;
+  --color-dark-200: #1a1a1a;
+  --color-dark-300: #151515;
+  --color-dark-400: #0d0d0d;
+  --color-dark-500: #0a0a0a;
+
+  /* Dark Menu Text Colors */
+  --color-dark-text-primary: #ffffff;
+  --color-dark-text-secondary: #b4b4b4;
+  --color-dark-text-muted: #888888;
+}

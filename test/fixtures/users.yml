@@ -1,0 +1,5 @@
+admin:
+  email: admin@example.com
+
+regular:
+  email: user@example.com

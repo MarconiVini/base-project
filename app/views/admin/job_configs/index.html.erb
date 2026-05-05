@@ -1,0 +1,111 @@
+<%# Breadcrumb %>
+<nav class="flex items-center gap-2 text-sm text-slate-500 mb-4" aria-label="Breadcrumb">
+  <%= link_to admin_root_path, class: "inline-flex items-center gap-1 hover:text-slate-700 transition-colors" do %>
+    <i class="bi bi-house w-4 h-4"></i>
+    Dashboard
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <span class="text-slate-700 font-medium" aria-current="page">Configuracoes de Jobs</span>
+</nav>
+
+<%# Page Header %>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Configuracoes de Jobs</h1>
+    <p class="text-sm text-slate-500 mt-1">Gerencie limites e configuracoes dos jobs em segundo plano</p>
+  </div>
+  <div class="text-sm text-slate-500">
+    <span class="font-medium text-slate-700"><%= @job_configs.count %></span> configuracoes
+  </div>
+</div>
+
+<%# Table Card %>
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full">
+      <thead>
+        <tr class="border-b border-slate-200 bg-slate-50/50">
+          <th class="text-left px-6 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Job</th>
+          <th class="text-left px-6 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Limite Mensal</th>
+          <th class="text-left px-6 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Timeout</th>
+          <th class="text-left px-6 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Retentativas</th>
+          <th class="text-left px-6 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+          <th class="text-right px-6 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">Acoes</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <% @job_configs.each do |config| %>
+          <tr class="hover:bg-slate-50/50 transition-colors">
+            <%# Job Name %>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-100 to-indigo-50 rounded-lg flex items-center justify-center">
+                  <i class="bi bi-gear text-indigo-600"></i>
+                </div>
+                <div>
+                  <%= link_to config.display_name, admin_job_config_path(config),
+                      class: "font-medium text-slate-800 hover:text-indigo-600 transition-colors" %>
+                  <p class="text-xs text-slate-400 font-mono"><%= config.name %></p>
+                </div>
+              </div>
+            </td>
+            <%# Limite Mensal %>
+            <td class="px-6 py-4">
+              <% if config.max_monthly_executions.present? %>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-medium text-slate-700"><%= config.remaining_monthly_executions %></span>
+                  <span class="text-xs text-slate-400">/ <%= config.max_monthly_executions %></span>
+                </div>
+                <div class="w-24 h-1.5 bg-slate-100 rounded-full mt-1.5">
+                  <div class="h-full bg-indigo-500 rounded-full" style="width: <%= [(config.remaining_monthly_executions.to_f / config.max_monthly_executions * 100).round, 100].min %>%"></div>
+                </div>
+              <% else %>
+                <span class="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 text-slate-500 text-xs font-medium rounded-full">
+                  <i class="bi bi-infinity"></i>
+                  Ilimitado
+                </span>
+              <% end %>
+            </td>
+            <%# Timeout %>
+            <td class="px-6 py-4 text-sm text-slate-600">
+              <span class="font-medium"><%= config.timeout_seconds %></span>s
+            </td>
+            <%# Retentativas %>
+            <td class="px-6 py-4 text-sm text-slate-600">
+              <span class="font-medium"><%= config.max_retries %></span>
+            </td>
+            <%# Status %>
+            <td class="px-6 py-4">
+              <% if config.active? %>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-600 text-xs font-medium rounded-full">
+                  <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                  Ativo
+                </span>
+              <% else %>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-full">
+                  <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                  Inativo
+                </span>
+              <% end %>
+            </td>
+            <%# Acoes %>
+            <td class="px-6 py-4">
+              <div class="flex items-center justify-end gap-2">
+                <%= link_to admin_job_config_path(config),
+                    class: "p-2 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors",
+                    title: "Ver detalhes" do %>
+                  <i class="bi bi-eye"></i>
+                <% end %>
+                <%= link_to edit_admin_job_config_path(config),
+                    class: "p-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors",
+                    title: "Editar configuracao" do %>
+                  <i class="bi bi-pencil-square"></i>
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

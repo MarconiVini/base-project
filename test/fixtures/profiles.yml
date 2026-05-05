@@ -1,0 +1,9 @@
+admin:
+  user: admin
+  name: Admin User
+  role: 255
+
+regular:
+  user: regular
+  name: Regular User
+  role: 1

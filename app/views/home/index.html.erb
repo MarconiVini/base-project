@@ -1,0 +1,33 @@
+<% content_for :title, "Base Project" %>
+
+<div class="relative flex flex-col items-center justify-center min-h-[60vh] text-center px-4 overflow-hidden"
+     data-controller="hero-animation"
+     data-hero-animation-enabled-value="<%= @root_animation_enabled %>">
+
+  <% if @root_animation_enabled %>
+    <div data-hero-animation-target="particles"
+         class="absolute inset-0 pointer-events-none overflow-hidden">
+    </div>
+    <div class="absolute w-[500px] h-[500px] rounded-full bg-gradient-to-br from-blue-400/20 via-purple-400/10 to-cyan-400/20 blur-3xl hero-gradient-animated"></div>
+    <div class="absolute w-[300px] h-[300px] rounded-full bg-gradient-to-tr from-blue-500/10 to-violet-500/10 blur-2xl hero-gradient-animated" style="animation-delay: -4s;"></div>
+  <% end %>
+
+  <div data-hero-animation-target="icon"
+       class="relative z-10 w-20 h-20 <%= @root_animation_enabled ? 'bg-gradient-to-br from-blue-500 via-blue-600 to-violet-600' : 'bg-gradient-to-br from-blue-500 to-blue-600' %> rounded-2xl flex items-center justify-center mb-8 shadow-lg">
+    <i class="bi bi-lightning-charge text-white text-3xl"></i>
+  </div>
+
+  <div data-hero-animation-target="title" class="relative z-10">
+    <h1 class="text-4xl font-bold text-slate-800 mb-4">Base Project</h1>
+  </div>
+
+  <p class="relative z-10 text-lg text-slate-500 max-w-md mb-8">
+    Projeto base pronto para comecar a codificar.
+  </p>
+
+  <%= link_to admin_root_path,
+      class: "relative z-10 inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-sm" do %>
+    <i class="bi bi-gear"></i>
+    Painel Admin
+  <% end %>
+</div>

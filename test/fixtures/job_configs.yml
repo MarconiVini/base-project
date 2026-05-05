@@ -1,0 +1,23 @@
+clock_job:
+  name: ClockJob
+  display_name: Relogio (Demo)
+  max_monthly_executions:
+  timeout_seconds: 60
+  max_retries: 0
+  active: true
+
+limited_job:
+  name: LimitedJob
+  display_name: Job Limitado
+  max_monthly_executions: 100
+  timeout_seconds: 300
+  max_retries: 3
+  active: true
+
+inactive_job:
+  name: InactiveJob
+  display_name: Job Inativo
+  max_monthly_executions: 50
+  timeout_seconds: 120
+  max_retries: 2
+  active: false

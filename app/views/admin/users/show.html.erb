@@ -1,0 +1,79 @@
+<%# Breadcrumb %>
+<nav class="flex items-center gap-2 text-sm text-slate-500 mb-4" aria-label="Breadcrumb">
+  <%= link_to admin_root_path, class: "inline-flex items-center gap-1 hover:text-slate-700 transition-colors" do %>
+    <i class="bi bi-house w-4 h-4"></i>
+    Dashboard
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <%= link_to admin_users_path, class: "hover:text-slate-700 transition-colors" do %>
+    Clientes
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <span class="text-slate-700 font-medium" aria-current="page"><%= @user.profile&.name || @user.email %></span>
+</nav>
+
+<%# Page Header %>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div class="flex items-center gap-4">
+    <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-full flex items-center justify-center">
+      <span class="text-2xl font-bold text-blue-600">
+        <%= @user.profile&.name&.first&.upcase || "U" %>
+      </span>
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800"><%= @user.profile&.name || "Sem nome" %></h1>
+      <p class="text-sm text-slate-500 mt-1"><%= @user.email %></p>
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <%= link_to edit_admin_user_path(@user),
+        class: "inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-sm" do %>
+      <i class="bi bi-pencil-square"></i>
+      Editar
+    <% end %>
+  </div>
+</div>
+
+<%# User Details Card %>
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+  <div class="px-6 py-4 border-b border-slate-100">
+    <h2 class="text-lg font-semibold text-slate-800">Informacoes do Cliente</h2>
+  </div>
+
+  <div class="p-6">
+    <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
+      <div>
+        <dt class="text-sm font-medium text-slate-500">Nome</dt>
+        <dd class="mt-1 text-sm text-slate-900"><%= @user.profile&.name || "N/A" %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-slate-500">Email</dt>
+        <dd class="mt-1 text-sm text-slate-900"><%= @user.email %></dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-slate-500">Tipo de Usuario</dt>
+        <dd class="mt-1">
+          <% case @user.profile&.role %>
+          <% when "admin" %>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-full">
+              <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+              Admin
+            </span>
+          <% else %>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-50 text-slate-600 text-xs font-medium rounded-full">
+              <span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>
+              Usuario
+            </span>
+          <% end %>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-sm font-medium text-slate-500">Data de Cadastro</dt>
+        <dd class="mt-1 text-sm text-slate-900"><%= l(@user.created_at, format: :long) %></dd>
+      </div>
+    </dl>
+  </div>
+</div>

@@ -1,0 +1,273 @@
+<%# Breadcrumb %>
+<nav class="flex items-center gap-2 text-sm text-slate-500 mb-4" aria-label="Breadcrumb">
+  <%= link_to admin_root_path, class: "hover:text-blue-600 transition-colors" do %>
+    <i class="bi bi-house w-4 h-4"></i>
+    Dashboard
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <%= link_to admin_background_jobs_path, class: "hover:text-blue-600 transition-colors" do %>
+    Background Jobs
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <span class="text-slate-700 font-medium" aria-current="page"><%= @job_config.display_name %></span>
+</nav>
+
+<%# Page Header %>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div class="flex items-center gap-4">
+    <div class="w-14 h-14 bg-gradient-to-br from-indigo-100 to-indigo-50 rounded-xl flex items-center justify-center">
+      <i class="bi bi-lightning-charge text-2xl text-indigo-600"></i>
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800"><%= @job_config.display_name %></h1>
+      <p class="text-sm text-slate-400 font-mono"><%= @job_config.name %></p>
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <% if @job_config.active? %>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-full">
+        <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+        Ativo
+      </span>
+    <% else %>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-50 text-red-600 text-sm font-medium rounded-full">
+        <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+        Inativo
+      </span>
+    <% end %>
+    <%= link_to admin_background_jobs_path,
+        class: "inline-flex items-center gap-2 px-4 py-2.5 bg-slate-100 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-200 transition-colors" do %>
+      <i class="bi bi-arrow-left"></i>
+      Voltar
+    <% end %>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <%# Main Content %>
+  <div class="lg:col-span-2 space-y-6">
+    <%# Rate Limits %>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i class="bi bi-speedometer2 text-indigo-600"></i>
+          <h2 class="text-lg font-semibold text-slate-800">Limites de Taxa</h2>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="bg-slate-50 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-medium text-slate-600">Limite Mensal</span>
+            <% if @job_config.max_monthly_executions.present? %>
+              <span class="text-xs text-slate-400">
+                <%= @job_config.remaining_monthly_executions %> restantes
+              </span>
+            <% end %>
+          </div>
+          <% if @job_config.max_monthly_executions.present? %>
+            <div class="text-2xl font-bold text-slate-800 mb-2">
+              <%= @job_config.monthly_executions_count %> / <%= @job_config.max_monthly_executions %>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <%
+                used_percentage = (@job_config.monthly_executions_count.to_f / @job_config.max_monthly_executions * 100).round(1)
+                bar_color = if used_percentage > 90
+                              "bg-red-500"
+                            elsif used_percentage > 70
+                              "bg-amber-500"
+                            else
+                              "bg-emerald-500"
+                            end
+              %>
+              <div class="h-full <%= bar_color %> transition-all duration-300" style="width: <%= [used_percentage, 100].min %>%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">
+              Utilizado: <%= used_percentage %>%
+            </p>
+          <% else %>
+            <div class="flex items-center gap-2">
+              <i class="bi bi-infinity text-2xl text-indigo-500"></i>
+              <span class="text-lg font-medium text-slate-600">Ilimitado</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Sem restricao de execucoes mensais</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <%# Recent Executions %>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="bi bi-list-ul text-indigo-600"></i>
+            <h2 class="text-lg font-semibold text-slate-800">Execucoes Recentes</h2>
+          </div>
+          <span class="text-xs text-slate-400"><%= @executions.count %> de <%= @job_config.job_executions.count %></span>
+        </div>
+      </div>
+      <% if @executions.any? %>
+        <div class="divide-y divide-slate-100">
+          <% @executions.each do |execution| %>
+            <div class="px-6 py-4 hover:bg-slate-50 transition-colors">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <% if execution.status == "success" %>
+                    <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                      <i class="bi bi-check text-emerald-600"></i>
+                    </div>
+                  <% elsif execution.status == "failed" %>
+                    <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                      <i class="bi bi-x text-red-600"></i>
+                    </div>
+                  <% elsif execution.status == "running" %>
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                      <i class="bi bi-arrow-repeat animate-spin text-blue-600"></i>
+                    </div>
+                  <% else %>
+                    <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                      <i class="bi bi-clock text-slate-400"></i>
+                    </div>
+                  <% end %>
+                  <div>
+                    <div class="text-sm font-medium text-slate-800">
+                      Execucao #<%= execution.id %>
+                    </div>
+                    <div class="text-xs text-slate-400">
+                      <%= l(execution.created_at, format: :short) %>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full
+                    <%= case execution.status
+                        when "success" then "bg-emerald-50 text-emerald-600"
+                        when "failed" then "bg-red-50 text-red-600"
+                        when "running" then "bg-blue-50 text-blue-600"
+                        else "bg-slate-100 text-slate-600"
+                        end %>">
+                    <%= t("job_execution.status.#{execution.status}", default: execution.status.humanize) %>
+                  </span>
+                </div>
+              </div>
+              <% if execution.response.present? && execution.response["message"].present? %>
+                <p class="mt-2 text-sm text-slate-500 pl-11">
+                  <%= truncate(execution.response["message"], length: 100) %>
+                </p>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="p-12 text-center">
+          <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="bi bi-inbox text-2xl text-slate-400"></i>
+          </div>
+          <p class="text-slate-500">Nenhuma execucao registrada ainda</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Sidebar %>
+  <div class="space-y-6">
+    <%# Execute Form %>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i class="bi bi-play-circle text-indigo-600"></i>
+          <h2 class="text-lg font-semibold text-slate-800">Executar Job</h2>
+        </div>
+      </div>
+      <div class="p-6">
+        <% if @job_config.active? %>
+          <% if @job_config.can_execute_monthly? %>
+            <%= button_to execute_admin_background_job_path(@job_config),
+                method: :post,
+                class: "w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors" do %>
+              <i class="bi bi-play-fill"></i>
+              Executar Job
+            <% end %>
+            <p class="text-xs text-slate-500 mt-3">
+              <i class="bi bi-info-circle text-slate-400 mr-1"></i>
+              A execucao ocorrera em segundo plano e sera registrada abaixo.
+            </p>
+          <% else %>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+              <div class="flex items-start gap-3">
+                <i class="bi bi-exclamation-triangle text-amber-500 mt-0.5"></i>
+                <div>
+                  <h3 class="text-sm font-medium text-amber-800">Limite Mensal Excedido</h3>
+                  <p class="text-xs text-amber-600 mt-1">
+                    Este job atingiu o limite de <%= @job_config.max_monthly_executions %> execucoes mensais.
+                  </p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <div class="flex items-start gap-3">
+              <i class="bi bi-x-circle text-red-500 mt-0.5"></i>
+              <div>
+                <h3 class="text-sm font-medium text-red-800">Job Inativo</h3>
+                <p class="text-xs text-red-600 mt-1">
+                  Este job esta inativo e nao pode ser executado.
+                </p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Quick Stats %>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100">
+        <h2 class="text-lg font-semibold text-slate-800">Estatisticas</h2>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-600">Execucoes este mes</span>
+          <span class="text-sm font-medium text-slate-800"><%= @job_config.monthly_executions_count %></span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-600">Total de execucoes</span>
+          <span class="text-sm font-medium text-slate-800"><%= @job_config.job_executions.count %></span>
+        </div>
+        <%
+          total = @job_config.job_executions.count
+          successful = @job_config.job_executions.where(status: "success").count
+          success_rate = total > 0 ? (successful.to_f / total * 100).round(1) : 0
+        %>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-600">Taxa de sucesso</span>
+          <span class="text-sm font-medium <%= success_rate >= 90 ? "text-emerald-600" : success_rate >= 70 ? "text-amber-600" : "text-red-600" %>">
+            <%= success_rate %>%
+          </span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-600">Timeout</span>
+          <span class="text-sm font-medium text-slate-800"><%= @job_config.timeout_seconds %>s</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-600">Max. Retentativas</span>
+          <span class="text-sm font-medium text-slate-800"><%= @job_config.max_retries %></span>
+        </div>
+      </div>
+    </div>
+
+    <%# Info Card %>
+    <div class="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl border border-indigo-100 p-6">
+      <div class="flex items-start gap-3">
+        <i class="bi bi-info-circle text-indigo-500 mt-0.5"></i>
+        <div>
+          <h3 class="text-sm font-semibold text-indigo-800 mb-1">Sobre este Job</h3>
+          <p class="text-xs text-indigo-600">
+            Jobs em segundo plano sao executados de forma assincrona. Cada execucao e registrada com status e resultado para acompanhamento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

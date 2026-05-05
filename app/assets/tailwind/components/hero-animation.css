@@ -1,0 +1,72 @@
+/* Hero Animation - Root Page */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: var(--opacity);
+  }
+  25% {
+    transform: translate(10px, -20px) scale(1.2);
+    opacity: calc(var(--opacity) * 1.5);
+  }
+  50% {
+    transform: translate(-5px, -40px) scale(0.8);
+    opacity: var(--opacity);
+  }
+  75% {
+    transform: translate(15px, -20px) scale(1.1);
+    opacity: calc(var(--opacity) * 0.8);
+  }
+}
+
+@keyframes hero-icon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px 10px rgba(59, 130, 246, 0.2);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.particle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(59, 130, 246, var(--opacity));
+  animation: float-particle var(--duration) var(--delay) infinite ease-in-out;
+  pointer-events: none;
+}
+
+.hero-icon-enter {
+  animation: hero-icon-pulse 3s infinite ease-in-out;
+}
+
+.hero-title-enter {
+  animation: hero-fade-up 0.8s ease-out forwards;
+}
+
+.hero-gradient-animated {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}

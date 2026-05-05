@@ -1,0 +1,40 @@
+<!-- Reset Password Page - Responsivo Mobile-First -->
+<!-- ARQUIVO NOVO: Estilização completa seguindo padrão das outras views de autenticação -->
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
+  <div class="w-full max-w-md bg-white shadow-lg rounded-2xl p-4 sm:p-6 md:p-8">
+    <!-- Título com tamanho responsivo -->
+    <h2 class="text-xl sm:text-2xl font-semibold text-gray-800 text-center mb-4 sm:mb-6">
+      Alterar sua senha
+    </h2>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "space-y-4 sm:space-y-5" }) do |f| %>
+      <%= render "users/shared/error_messages", resource: resource %>
+      <%= f.hidden_field :reset_password_token %>
+
+      <!-- New Password -->
+      <div>
+        <%= f.label :password, "Nova senha", class: "block text-xs sm:text-sm font-medium text-gray-700 mb-1" %>
+        <% if @minimum_password_length %>
+          <em class="text-xs text-gray-500 block mb-1">(<%= @minimum_password_length %> caracteres mínimo)</em>
+        <% end %>
+        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm" %>
+      </div>
+
+      <!-- Password Confirmation -->
+      <div>
+        <%= f.label :password_confirmation, "Confirme nova senha", class: "block text-xs sm:text-sm font-medium text-gray-700 mb-1" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full px-3 sm:px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm" %>
+      </div>
+
+      <!-- Submit -->
+      <div>
+        <%= f.submit "Alterar minha senha", class: "w-full py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-200 text-sm" %>
+      </div>
+    <% end %>
+
+    <!-- Links auxiliares com texto responsivo -->
+    <div class="text-center mt-4 sm:mt-6 text-xs sm:text-sm text-gray-600">
+      <%= render "users/shared/links" %>
+    </div>
+  </div>
+</div>

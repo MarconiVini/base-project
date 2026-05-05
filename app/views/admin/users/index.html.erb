@@ -1,0 +1,169 @@
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 text-sm text-slate-500 mb-4" aria-label="Breadcrumb">
+  <%= link_to admin_root_path,
+      class: "inline-flex items-center gap-1 hover:text-slate-700 transition-colors" do %>
+    <i class="bi bi-house w-4 h-4"></i>
+    Dashboard
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <span class="text-slate-700 font-medium" aria-current="page">Clientes</span>
+</nav>
+
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Clientes</h1>
+    <p class="text-sm text-slate-500 mt-1">Gerencie todos os usuarios cadastrados</p>
+  </div>
+  <div class="flex items-center gap-3">
+    <%= link_to new_admin_user_path,
+        class: "inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-sm" do %>
+      <i class="bi bi-plus-lg"></i>
+      Novo Cliente
+    <% end %>
+    <div class="text-sm text-slate-500">
+      <span class="font-medium text-slate-700"><%= @users.count %></span> usuarios encontrados
+    </div>
+  </div>
+</div>
+
+<!-- Filters Card -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6">
+  <%= form_with url: admin_users_path, method: :get, local: true, class: "flex flex-col lg:flex-row gap-4" do |f| %>
+    <!-- Name Search -->
+    <div class="flex-1">
+      <label class="block text-xs font-medium text-slate-500 mb-1">Nome</label>
+      <div class="relative">
+        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <%= f.text_field :name,
+            value: params[:name],
+            placeholder: "Buscar por nome...",
+            class: "w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+      </div>
+    </div>
+
+    <!-- Email Search -->
+    <div class="flex-1">
+      <label class="block text-xs font-medium text-slate-500 mb-1">Email</label>
+      <div class="relative">
+        <i class="bi bi-envelope absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <%= f.text_field :email,
+            value: params[:email],
+            placeholder: "Buscar por email...",
+            class: "w-full pl-9 pr-4 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+      </div>
+    </div>
+
+    <!-- Role Filter -->
+    <div class="w-full lg:w-48">
+      <label class="block text-xs font-medium text-slate-500 mb-1">Tipo</label>
+      <%= f.select :role,
+          options_for_select([["Todos", ""], ["Usuario", "user"], ["Admin", "admin"]], params[:role]),
+          {},
+          class: "w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex items-end gap-2">
+      <%= f.submit "Filtrar",
+          class: "inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors" do %>
+        <i class="bi bi-funnel"></i>
+        Filtrar
+      <% end %>
+      <%= link_to admin_users_path,
+          class: "inline-flex items-center gap-2 px-4 py-2 bg-slate-100 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-200 transition-colors" do %>
+        <i class="bi bi-x-lg"></i>
+        Limpar
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<% if @users.any? %>
+  <!-- Users Table Card -->
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50">
+            <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4">Nome</th>
+            <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4">Email</th>
+            <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4">Tipo</th>
+            <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4">Cadastro</th>
+            <th class="text-right text-xs font-semibold text-slate-500 uppercase tracking-wider px-6 py-4">Acoes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <% @users.each do |user| %>
+            <tr class="hover:bg-slate-50 transition-colors">
+              <!-- Nome -->
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-50 rounded-full flex items-center justify-center">
+                    <span class="text-sm font-semibold text-blue-600">
+                      <%= user.profile&.name&.first&.upcase || "U" %>
+                    </span>
+                  </div>
+                  <div>
+                    <span class="font-medium text-slate-800"><%= user.profile&.name || "Sem nome" %></span>
+                  </div>
+                </div>
+              </td>
+              <!-- Email -->
+              <td class="px-6 py-4 text-sm text-slate-600">
+                <%= user.email %>
+              </td>
+              <!-- Tipo/Role -->
+              <td class="px-6 py-4">
+                <% case user.profile&.role %>
+                <% when "admin" %>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-600 text-xs font-medium rounded-full">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                    Admin
+                  </span>
+                <% else %>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-50 text-slate-600 text-xs font-medium rounded-full">
+                    <span class="w-1.5 h-1.5 bg-slate-400 rounded-full"></span>
+                    Usuario
+                  </span>
+                <% end %>
+              </td>
+              <!-- Cadastro -->
+              <td class="px-6 py-4 text-sm text-slate-600">
+                <%= l(user.created_at, format: :short) %>
+              </td>
+              <!-- Acoes -->
+              <td class="px-6 py-4">
+                <div class="flex items-center justify-end gap-1">
+                  <!-- Ver Detalhes -->
+                  <%= link_to admin_user_path(user),
+                      class: "p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors",
+                      title: "Ver detalhes" do %>
+                    <i class="bi bi-eye"></i>
+                  <% end %>
+                  <!-- Editar -->
+                  <%= link_to edit_admin_user_path(user),
+                      class: "p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors",
+                      title: "Editar cliente" do %>
+                    <i class="bi bi-pencil"></i>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% else %>
+  <!-- Empty State -->
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-12 text-center">
+    <div class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
+      <i class="bi bi-people text-4xl text-blue-500"></i>
+    </div>
+    <h3 class="text-xl font-semibold text-slate-800 mb-2">Nenhum usuario cadastrado</h3>
+    <p class="text-slate-500 max-w-md mx-auto">
+      Ainda nao ha usuarios cadastrados no sistema.
+    </p>
+  </div>
+<% end %>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Base Project" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Base Project">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="devise bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+    <!-- Container Devise com padding vertical responsivo reduzido -->
+    <!-- Base: py-8 (32px) para mobile -->
+    <!-- md: py-16 (64px) para tablet -->
+    <!-- lg: py-24 (96px) para desktop -->
+    <!-- Padding horizontal: px-4 (16px) mobile-first -->
+    <main class="w-full max-w-md px-4 sm:px-6 py-8 md:py-16 lg:py-24">
+      <!-- Flash messages -->
+      <% if notice.present? %>
+        <div class="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
+          <%= notice %>
+        </div>
+      <% end %>
+
+      <% if alert.present? %>
+        <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <%= alert %>
+        </div>
+      <% end %>
+
+      <!-- Page content -->
+      <%= yield %>
+    </main>
+  </body>
+</html>

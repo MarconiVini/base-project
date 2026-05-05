@@ -1,0 +1,33 @@
+<% content_for :title, "Auto Login - Desenvolvimento" %>
+
+<div class="max-w-md mx-auto mt-12 p-6 bg-white rounded-lg shadow-md">
+  <h1 class="text-2xl font-bold text-gray-900 mb-6">Auto Login (Dev)</h1>
+
+  <p class="text-sm text-gray-600 mb-6">
+    Selecione um usuario para fazer login automatico. Disponivel apenas em desenvolvimento.
+  </p>
+
+  <div class="space-y-3">
+    <h2 class="text-sm font-semibold text-gray-700 uppercase tracking-wide">Administradores</h2>
+    <% User.joins(:profile).where(profiles: { role: :admin }).find_each do |user| %>
+      <%= button_to "#{user.email} (Admin)",
+                    dev_auto_login_path(email: user.email),
+                    class: "w-full text-left px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-blue-700 transition-colors" %>
+    <% end %>
+  </div>
+
+  <div class="mt-8 pt-6 border-t border-gray-200">
+    <h2 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Login manual</h2>
+    <%= form_with url: dev_auto_login_path, method: :post, class: "flex gap-2" do |f| %>
+      <%= f.email_field :email,
+                        placeholder: "email@exemplo.com",
+                        class: "flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+      <%= f.submit "Login",
+                   class: "px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors" %>
+    <% end %>
+  </div>
+
+  <p class="mt-6 text-xs text-gray-500">
+    Ambiente: <span class="font-mono"><%= Rails.env %></span>
+  </p>
+</div>

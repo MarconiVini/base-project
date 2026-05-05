@@ -1,0 +1,42 @@
+/* Google Fonts - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+
+@import "tailwindcss" source(none);
+@source "../tailwind";
+@source "../stylesheets";
+@source "../../views";
+@source "../../mailers";
+
+/* Safelist para classes com CSS variables */
+@source inline("text-[var(--theme-text-primary)] text-[var(--theme-text-secondary)] text-[var(--theme-text-muted)] text-[var(--theme-text-faint)] bg-[var(--theme-bg-primary)] bg-[var(--theme-bg-secondary)] bg-[var(--theme-bg-tertiary)] bg-[var(--theme-bg-hover)] border-[var(--theme-border)] border-[var(--theme-border-light)] hover:bg-[var(--theme-bg-hover)] hover:border-[var(--theme-accent)]");
+
+/* Fontes */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Manrope", sans-serif;
+}
+
+/* Dark mode variant */
+@variant dark (&:where(.dark, .dark *));
+
+/* Plugin */
+@plugin "@tailwindcss/typography";
+
+/* Custom utility */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Theme imports */
+@import "./themes/light.css";
+@import "./themes/dark.css";
+@import "./themes/brand.css";
+
+/* Component imports */
+@import "./components/scrollbar.css";
+@import "./components/hero-animation.css";

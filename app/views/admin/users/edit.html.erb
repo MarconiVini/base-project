@@ -1,0 +1,23 @@
+<% content_for :title, "Editar Cliente" %>
+
+<nav class="flex items-center gap-2 text-sm text-slate-500 mb-4" aria-label="Breadcrumb">
+  <%= link_to admin_root_path,
+      class: "inline-flex items-center gap-1 hover:text-slate-700 transition-colors" do %>
+    <i class="bi bi-house w-4 h-4"></i>
+    Dashboard
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <%= link_to admin_users_path, class: "hover:text-slate-700 transition-colors" do %>
+    Clientes
+  <% end %>
+  <i class="bi bi-chevron-right w-4 h-4 text-slate-400"></i>
+  <span class="text-slate-700 font-medium" aria-current="page"><%= @user.profile&.name || "Editar" %></span>
+</nav>
+
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden max-w-2xl">
+  <div class="px-6 py-4 border-b border-slate-100">
+    <h1 class="text-xl font-bold text-slate-800">Editar Cliente</h1>
+    <p class="text-sm text-slate-500 mt-1">Atualize os dados do cliente</p>
+  </div>
+  <%= render "form", user: @user %>
+</div>
